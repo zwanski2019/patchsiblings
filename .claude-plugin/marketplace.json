@@ -1,0 +1,7 @@
+{
+  "name": "patchsiblings",
+  "owner": { "name": "Mohamed Zwanski", "url": "https://github.com/zwanski2019" },
+  "plugins": [
+    { "name": "patchsiblings", "source": "./", "description": "Variant analysis from a repo's own security fixes." }
+  ]
+}

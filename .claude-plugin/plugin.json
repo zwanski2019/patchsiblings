@@ -1,0 +1,9 @@
+{
+  "name": "patchsiblings",
+  "version": "0.1.0",
+  "description": "Variant analysis from a repo's own security fixes: find the unfixed siblings of past CVEs.",
+  "author": { "name": "Mohamed Zwanski", "url": "https://github.com/zwanski2019" },
+  "homepage": "https://github.com/zwanski2019/patchsiblings",
+  "license": "MIT",
+  "keywords": ["security", "variant-analysis", "cve", "code-review"]
+}
