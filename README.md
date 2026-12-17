@@ -75,3 +75,17 @@ patchsiblings hunt . --semgrep rules.yml --json        # Semgrep rules so the pa
 ## License
 
 MIT © Mohamed Zwanski ([@zwanski2019](https://github.com/zwanski2019))
+
+## Safe triage workflow
+
+patchsiblings reports code-shape candidates, not confirmed vulnerabilities. Review each match in context, check whether the path is reachable, determine whether untrusted input can influence it, and verify the relevant preconditions. Use a local checkout or an authorized assessment environment. Do not publish unverified findings or sensitive source excerpts from private repositories.
+
+## Contributing
+
+Contributions are welcome, especially new regression fixtures, language-specific false-positive reductions, and improvements to exported Semgrep rules. Include the vulnerable/fixed code shape, a minimal repository fixture, expected candidate output, and tests. Keep private advisories and proprietary code out of public issues.
+
+## Project discovery
+
+**Suggested GitHub topics:** variant-analysis, security-research, code-audit, semgrep, mcp, python
+
+For issues, include a minimal reproduction, expected versus actual behavior, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
