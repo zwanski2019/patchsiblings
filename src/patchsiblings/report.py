@@ -94,3 +94,63 @@ def semgrep(findings: list[Finding]) -> str:
         )
     # JSON is valid YAML; avoids a PyYAML dependency.
     return json.dumps({"rules": rules}, indent=2)
+
+
+def sarif(findings: list[Finding], tool_version: str = "") -> str:
+    """SARIF 2.1.0, for GitHub code scanning (upload-sarif) and most IDEs."""
+    rules, results, seen = [], [], {}
+    for f in findings:
+        if not f.siblings:
+            continue
+        p = f.pattern
+        rid = f"{p.kind}/{hashlib.sha1(repr(p.key).encode()).hexdigest()[:8]}"
+        if rid not in seen:
+            seen[rid] = len(rules)
+            rules.append(
+                {
+                    "id": rid,
+                    "name": p.kind,
+                    "shortDescription": {"text": p.describe()[:200]},
+                    "fullDescription": {
+                        "text": f"Learned from security fix {p.commit[:12]} "
+                        f"({', '.join(p.ids) or p.subject[:80]}) in {p.file}"
+                    },
+                    "properties": {"tags": ["security", "variant-analysis"], "source_commit": p.commit, "ids": p.ids},
+                }
+            )
+        for s in f.siblings:
+            results.append(
+                {
+                    "ruleId": rid,
+                    "ruleIndex": seen[rid],
+                    "level": "warning" if s.confidence >= 0.6 else "note",
+                    "message": {"text": f"Possible unfixed sibling of {p.commit[:12]}: {p.describe()}"},
+                    "locations": [
+                        {
+                            "physicalLocation": {
+                                "artifactLocation": {"uri": s.file},
+                                "region": {"startLine": s.line, "snippet": {"text": s.code}},
+                            }
+                        }
+                    ],
+                    "properties": {"confidence": s.confidence},
+                }
+            )
+    doc = {
+        "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+        "version": "2.1.0",
+        "runs": [
+            {
+                "tool": {
+                    "driver": {
+                        "name": "patchsiblings",
+                        "version": tool_version,
+                        "informationUri": "https://github.com/zwanski2019/patchsiblings",
+                        "rules": rules,
+                    }
+                },
+                "results": results,
+            }
+        ],
+    }
+    return json.dumps(doc, indent=2)

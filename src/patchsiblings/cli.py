@@ -9,7 +9,7 @@ from pathlib import Path
 
 from . import __version__
 from .miner import commit_info, find_fix_commits, hunt, open_repo, patterns_for
-from .report import markdown, semgrep, text
+from .report import markdown, sarif, semgrep, text
 
 
 def _collect(a):
@@ -37,6 +37,10 @@ def cmd_hunt(a) -> int:
         Path(a.md).write_text(markdown(findings, a.repo))
     if a.semgrep:
         Path(a.semgrep).write_text(semgrep(findings))
+    if a.sarif:
+        Path(a.sarif).write_text(sarif(findings, __version__))
+    if a.no_fail:
+        return 0
     return 1 if any(f.siblings for f in findings) else 0
 
 
@@ -82,7 +86,9 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--json", action="store_true")
     s.add_argument("--md", help="write a markdown report")
     s.add_argument("--semgrep", help="write Semgrep rules learned from the fixes")
+    s.add_argument("--sarif", help="write SARIF for GitHub code scanning")
     s.add_argument("-q", "--quiet", action="store_true")
+    s.add_argument("--no-fail", action="store_true", help="exit 0 even when candidates are found (CI reporting)")
     s.set_defaults(fn=cmd_hunt)
 
     s = sub.add_parser("fixes", help="list the security fix commits found in history")

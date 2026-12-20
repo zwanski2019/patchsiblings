@@ -86,3 +86,9 @@ def test_cli_outputs(tmp_path, capsys):
     assert data["rules"] and data["rules"][0]["paths"] == {"include": ["*.py"]}
     assert "app.py:10" in md.read_text()
     assert cli(["fixes", str(repo)]) == 0
+    sar = tmp_path / "s.sarif"
+    assert cli(["hunt", str(repo), "-q", "--sarif", str(sar), "--no-fail"]) == 0
+    doc = json.loads(sar.read_text())
+    res = doc["runs"][0]["results"]
+    assert doc["version"] == "2.1.0" and len(res) == 2
+    assert res[0]["locations"][0]["physicalLocation"]["region"]["startLine"] in (10, 18)
