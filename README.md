@@ -6,6 +6,7 @@
 [![MCP server](https://img.shields.io/badge/MCP-server-8A2BE2.svg)](#install-in-30-seconds)
 [![Claude Code plugin](https://img.shields.io/badge/Claude_Code-plugin-D97757.svg)](#install-in-30-seconds)
 [![Release](https://img.shields.io/github/v/release/zwanski2019/patchsiblings?include_prereleases)](https://github.com/zwanski2019/patchsiblings/releases)
+[![GitHub stars](https://img.shields.io/github/stars/zwanski2019/patchsiblings?style=social)](https://github.com/zwanski2019/patchsiblings/stargazers)
 
 **Variant analysis from a repository's own security history.** patchsiblings reads every commit that looks like a security fix (CVE/GHSA ids, overflow, XSS, injection, UAF...). It turns each diff into a bug pattern, then lists the code at HEAD that still has the same shape: the fixed bug's unfixed siblings.
 
@@ -186,6 +187,15 @@ Contributions are welcome, especially new regression fixtures, language-specific
 **Suggested GitHub topics:** variant-analysis, security-research, code-audit, semgrep, mcp, python
 
 For issues, include a minimal reproduction, expected versus actual behavior, relevant version information, and sanitized evidence. Please read the license before reuse or redistribution.
+
+## More tools by @zwanski2019
+
+- [huntleash](https://github.com/zwanski2019/huntleash): scope firewall for AI hacking agents: live bug bounty scope enforced at the hook, the proxy and MCP
+- [forkgap](https://github.com/zwanski2019/forkgap): find the forks, release branches and vendored copies a security fix never reached
+- [racepwn](https://github.com/zwanski2019/racepwn): HTTP/2 single-packet race condition harness (last-byte sync)
+- [ssrfmap](https://github.com/zwanski2019/ssrfmap): blind SSRF detection with Interactsh out-of-band callback correlation
+- [subtak](https://github.com/zwanski2019/subtak): subdomain takeover verification scanner
+- [routez](https://github.com/zwanski2019/routez): API route fuzzer with a recon playbook engine and web GUI
 
 ## License
 
