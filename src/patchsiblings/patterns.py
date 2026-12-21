@@ -93,7 +93,9 @@ KEYWORDS = {
     "free",
 }
 SKIP_PATH = re.compile(
-    r"(^|/)(tests?|spec|__tests__|testdata|fixtures?|docs?|examples?)(/|$)|\.(md|rst|txt|json|lock|ya?ml|toml|cfg|ini)$|(^|/)(CHANGELOG|NEWS|UPGRADING)",
+    r"(^|/)(tests?|spec|__tests__|testdata|fixtures?|docs?|examples?)(/|$)|\.(md|rst|txt|json|lock|ya?ml|toml|cfg|ini)$|(^|/)(CHANGELOG|NEWS|UPGRADING)"
+    # test files kept next to the code: foo_test.go, foo_test.cc, test_foo.py, foo.test.ts, foo.spec.js, foo_spec.rb, FooTest.java
+    r"|_test\.\w+$|(^|/)test_[^/]*\.py$|\.(test|spec)\.[cm]?[jt]sx?$|_spec\.rb$|(?-i:Tests?)\.(java|kt|cs|swift)$",
     re.I,
 )
 

@@ -58,6 +58,16 @@ def test_tests_and_docs_ignored():
     assert extract(d) == []
 
 
+def test_test_files_next_to_code_ignored():
+    body = "-    yaml.load(x)\n+    yaml.safe_load(x)\n"
+    for path in ("internal/config/config_test.go", "src/parse_test.cc", "pkg/test_loader.py",
+                 "web/app.test.ts", "web/app.spec.js", "lib/user_spec.rb", "src/main/FooTest.java"):
+        assert extract(diff(path, body)) == [], path
+    # ordinary source files that merely contain "test" still count
+    for path in ("src/contest.py", "lib/Latest.java", "app/attestation.go"):
+        assert extract(diff(path, body)) != [], path
+
+
 def test_helpers():
     assert arg_shape("n * sizeof(int)") == "arith"
     assert arg_shape("buf[i]") == "index"

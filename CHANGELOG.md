@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Fixed
+
+- Test files kept next to the code (`foo_test.go`, `foo_test.cc`, `test_foo.py`, `foo.test.ts`, `foo.spec.js`, `foo_spec.rb`, `FooTest.java`) are now ignored, both when learning patterns and when hunting. Before, they showed up as sibling candidates.
+
 ## 0.2.0 (2026-12-20)
 
 ### Added
